@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="176" viewBox="0 0 900 176" role="img" aria-label="QiXuan Ji — Backend and AI Application Developer">
+  <defs>
+    <linearGradient id="bg-light" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f6f8fa" />
+    </linearGradient>
+    <pattern id="dots-light" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#d0d7de" />
+    </pattern>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="899" height="175" rx="12" fill="url(#bg-light)" stroke="#d0d7de" stroke-width="1" />
+  <rect x="650" y="16" width="224" height="144" fill="url(#dots-light)" opacity="0.65" />
+
+  <rect x="34" y="30" width="3" height="116" rx="1.5" fill="#0969da" />
+
+  <text x="54" y="46" fill="#57606a" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" letter-spacing="1.4">GITHUB PROFILE / @3578190277jqx</text>
+
+  <text x="54" y="84" fill="#1f2328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="31" font-weight="700" letter-spacing="-0.4">QiXuan Ji</text>
+
+  <text x="54" y="111" fill="#424a53" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="400">Backend &amp; AI Application Developer · 后端与 AI 应用开发</text>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="500">
+    <rect x="54" y="128" width="142" height="24" rx="6" fill="#f0f4f8" stroke="#d0d7de" stroke-width="1" />
+    <text x="125" y="144" text-anchor="middle" fill="#24292f">Java · Spring Boot</text>
+
+    <rect x="206" y="128" width="132" height="24" rx="6" fill="#f0f4f8" stroke="#d0d7de" stroke-width="1" />
+    <text x="272" y="144" text-anchor="middle" fill="#24292f">Python · FastAPI</text>
+
+    <rect x="348" y="128" width="102" height="24" rx="6" fill="#f0f4f8" stroke="#d0d7de" stroke-width="1" />
+    <text x="399" y="144" text-anchor="middle" fill="#24292f">Vue 3 · Web</text>
+
+    <rect x="460" y="128" width="84" height="24" rx="6" fill="#ddf4ff" stroke="#b6e3ff" stroke-width="1" />
+    <text x="502" y="144" text-anchor="middle" fill="#0969da">AI Agent</text>
+
+    <rect x="554" y="128" width="116" height="24" rx="6" fill="#f0f4f8" stroke="#d0d7de" stroke-width="1" />
+    <text x="612" y="144" text-anchor="middle" fill="#24292f">MySQL · Redis</text>
+  </g>
+
+  <g text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">
+    <text x="862" y="46" fill="#6e7781" letter-spacing="1">ENGINEERING PORTFOLIO</text>
+    <text x="862" y="68" fill="#57606a">LOCATION · CHINA</text>
+    <text x="862" y="90" fill="#57606a">SYSTEMS · WORKFLOWS · WEB</text>
+  </g>
+</svg>
