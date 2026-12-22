@@ -6,25 +6,56 @@
 
 <br />
 
-专注于 **后端业务系统** 与 **AI Agent 工程化落地**，具备 Java / Spring Boot 全栈业务系统以及 Python / FastAPI 检索与工具调用系统的独立设计与实现经验。关注数据一致性、可控的工作流边界与可验证的工程质量。
+专注于 **AI 应用工程化落地** 与 **后端业务系统开发**，具备 Python / FastAPI / LangGraph 智能体编排与 Java / Spring Boot 全栈业务系统的独立设计与实现经验。关注数据一致性、确定性校验与模型边界、持久化人工审批流（HITL）及可量化的工程评测（Eval）。
 
 ---
 
 ### Featured Projects · 核心工程项目
 
-#### 1. [enterprise-knowledge-agent](https://github.com/3578190277jqx/enterprise-knowledge-agent) — 企业知识与办事 Agent
+#### 1. [crossborder-copilot](https://github.com/3578190277jqx/crossborder-copilot) — 跨境电商 AI Agent 智能运营平台
+
+面向跨境电商场景的 Modular Monolith AI 运营与工作流自动化平台，覆盖**商品智能上架与多语言合规**、**租户隔离 RAG 智能客服**与**确定性财务核算经营日报**三条完整业务闭环。
+
+- **多步工作流与统一模型网关**：基于 FastAPI + LangGraph 编排业务流程，自研可插拔 Skills Registry 与 Unified LLM Gateway，支持本地 Ollama 与云端模型切换、超时/传输隔离与调用日志追踪。
+- **混合检索与确定性边界**：基于 PostgreSQL + pgvector 构建知识库检索，结合确定性订单查询、财务毛利核算与平台发布状态严格校验（区分拒绝与未确认），避免模型幻觉直接污染业务状态。
+- **全栈可运行交付**：配套 React + TypeScript + ECharts 企业级工作台（13 个运营视图）、Alembic 迁移、Docker Compose 生产式栈以及 160+ 自动化测试与 RAG 评测脚本。
+
+`Python` · `FastAPI` · `LangGraph` · `PostgreSQL / pgvector` · `Redis` · `React` · `TypeScript` · `Docker`
+
+<br />
+
+#### 2. [order-exception-agent](https://github.com/3578190277jqx/order-exception-agent) — 跨境订单异常审批工作台
+
+围绕“重复 Webhook 投递、并发乱序与跨进程持久化审批”设计的离线可复现状态机原型，严格隔离确定性业务判定与 LLM 建议。
+
+- **幂等去重与乐观锁版本控制**：以 `(shop, order_id)` 为业务主键、按 `delivery_id` 持久去重；SQLite `BEGIN IMMEDIATE` 保证投递登记、工单状态与审计历史原子落库，过期页面审批会被版本校验拒绝。
+- **可控模型建议边界**：可选 Ollama 仅通过 JSON Schema 与服务端白名单输出内部核查动作，模型无权直接批准、退款或回写外部店铺；完整单测覆盖并发重投、乱序事件、审计失败回滚与跨进程恢复。
+
+`Python` · `SQLite` · `State Machine` · `Idempotency` · `Ollama Structured Outputs` · `Unit Testing`
+
+<br />
+
+#### 3. [enterprise-knowledge-agent](https://github.com/3578190277jqx/enterprise-knowledge-agent) — 企业知识与办事 Agent
 
 面向企业内部制度问答与事务办理场景的 Python / FastAPI Agent 系统，覆盖制度检索、假期余额查询、请假草稿生成与人工确认全流程。
 
 - **轻量检索与引用溯源**：采用中文双字分词结合 BM25 实现制度段落检索与来源标注，无重型向量数据库依赖。
 - **可控工具调用与事务幂等**：服务端校验工具白名单与参数合法性；引入独立人工确认步骤，在 SQLite 事务内幂等落库，避免重复确认导致的重复扣减。
-- **可观测与可测试**：内置 Web 演示界面、运行轨迹记录、评测脚本（`evals`）及完善的自动化单元测试（`unittest`）。
+- **可观测与可测试**：内置 Web 演示界面、运行轨迹记录、评测脚本（`evals`）及自动化单元测试（`unittest`）。
 
-`Python` · `FastAPI` · `BM25` · `SQLite` · `JavaScript` · `Automated Testing`
+`Python` · `FastAPI` · `BM25` · `SQLite` · `Human-in-the-Loop` · `Evals`
 
 <br />
 
-#### 2. [lab-reservation-repair-system](https://github.com/3578190277jqx/lab-reservation-repair-system) — 实验室设备预约与故障报修系统
+#### 4. [inferops](https://github.com/3578190277jqx/inferops) — AI 应用日志与 Runbook 本地排障助手
+
+面向 AI 应用排障场景的本地分析工具，支持导入应用运行日志与运维 Runbook，按 `trace` 聚合检索故障证据并在回答中附带精确来源引用。
+
+`Python` · `Log Analysis` · `Trace Retrieval` · `Runbook Grounding`
+
+<br />
+
+#### 5. [lab-reservation-repair-system](https://github.com/3578190277jqx/lab-reservation-repair-system) — 实验室设备预约与故障报修系统
 
 涵盖学生、实验室管理员与超级管理员三端角色的全栈业务平台，包含 Web 管理端、微信原生小程序与统一后端服务，围绕设备台账、预约排期、审核签到与故障工单提供闭环管理。
 
@@ -32,7 +63,7 @@
 - **工单事务与权限隔离**：故障受理通过数据库事务与 Outbox 机制记录受影响预约及通知，严格限制跨用户与跨实验室的数据访问边界。
 - **完整部署链路**：提供 Flyway 数据库迁移、Nginx 反向代理、备份恢复脚本与 Docker Compose 配置（含 2C2G 轻量部署参数）。
 
-`Java 8` · `Spring Boot` · `MyBatis-Plus` · `Sa-Token` · `MySQL 8` · `Redis / Redisson` · `Vue 3` · `Vite` · `Element Plus` · `微信小程序` · `Docker`
+`Java 8` · `Spring Boot` · `MyBatis-Plus` · `Sa-Token` · `MySQL 8` · `Redis / Redisson` · `Vue 3` · `微信小程序` · `Docker`
 
 ---
 
@@ -40,20 +71,21 @@
 
 | Domain | Technologies |
 | :--- | :--- |
-| **Backend · 后端** | `Java` `Spring Boot` `MyBatis-Plus` `Sa-Token` `Python` `FastAPI` |
-| **Data & Middleware · 数据与中间件** | `MySQL` `Redis` `Redisson` `SQLite` `Flyway` `Druid` |
-| **Frontend & Mini-Program · 前端与小程序** | `Vue 3` `Element Plus` `Vite` `Pinia` `JavaScript` `HTML / CSS` `微信原生小程序` |
-| **AI & Retrieval · AI 与检索** | `Agent Workflow` `LLM Tool Calling` `BM25` `Human-in-the-Loop` `Eval & Quality` |
-| **Engineering · 工程化与部署** | `Docker` `Docker Compose` `Nginx` `Git` `Unit Testing` |
+| **AI & Agent Engineering** | `LangGraph` `LLM Tool Calling` `RAG (pgvector / BM25)` `Human-in-the-Loop` `Structured Outputs` `Evals & Tracing` |
+| **Backend · 后端** | `Python` `FastAPI` `SQLAlchemy` `Alembic` `Java` `Spring Boot` `MyBatis-Plus` `Sa-Token` |
+| **Data & Middleware · 数据与中间件** | `PostgreSQL` `pgvector` `MySQL` `Redis` `Redisson` `SQLite` `Flyway` |
+| **Frontend · 前端与小程序** | `React` `TypeScript` `Vue 3` `Tailwind CSS` `ECharts` `Element Plus` `Vite` `微信原生小程序` |
+| **Engineering · 工程化与部署** | `Docker` `Docker Compose` `Nginx` `Git` `GitHub Actions` `Pytest / Unittest` |
 
 ---
 
 ### Selected Experiments · 创意与交互作品
 
-除核心业务与 AI 工程项目外，也通过轻量网页游戏探索交互设计与浏览器渲染：
+除核心业务与 AI 工程项目外，也通过轻量网页游戏与硬件看板探索交互设计与渲染：
 
 | Project | Summary | Stack |
 | :--- | :--- | :--- |
+| [**xuan-passport**](https://github.com/3578190277jqx/xuan-passport) | 基于 ESP32-C3 的只读社交媒体消息徽章桌面看板 | `C` `ESP32-C3` |
 | [**wish-coin-machine-demo**](https://github.com/3578190277jqx/wish-coin-machine-demo) | 许愿投币机：基于词库与随机种子动态组合关卡的浏览器平台跳跃小游戏 · [在线试玩](https://3578190277jqx.github.io/wish-coin-machine-demo/) | `HTML5` `JavaScript` |
 | [**voxel-nightwatch-demo**](https://github.com/3578190277jqx/voxel-nightwatch-demo) | 方块守夜人：融合昼夜循环、水晶采集与炮塔升级的灯塔生存防御网页游戏 | `WebGPU` `WebGL2` |
 
@@ -63,6 +95,3 @@
 
 - **GitHub**: [github.com/3578190277jqx](https://github.com/3578190277jqx)
 - **Location**: China
-<!-- 如需公开邮箱或个人博客，可取消下方注释并填写：
-- **Email**: your-email@example.com
--->
