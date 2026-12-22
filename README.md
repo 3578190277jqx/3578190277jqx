@@ -12,7 +12,19 @@
 
 ### Featured Projects · 核心工程项目
 
-#### 1. [crossborder-copilot](https://github.com/3578190277jqx/crossborder-copilot) — 跨境电商 AI Agent 智能运营平台
+#### 1. [docflow-agent](https://github.com/3578190277jqx/docflow-agent) — 多模态单据解析与自动化审批工作流引擎
+
+面向 **跨境电商供应链单据**（商业发票/装箱单）与 **制造业来料质检（IQC）** 双场景的 AI 应用工程系统，将非结构化 PDF/图像转化为带坐标溯源、确定性规则核验与 MCP 幂等回写的自动化审批流。
+
+- **视觉坐标溯源与分层 VLM 路由**：基于 PyMuPDF 提取归一化 BBox 并通过 React + SVG 实现字段/异常与原图双向高亮联动；高置信度走确定性版面解析，低置信度/扫描件按需路由至 Ollama 或 OpenAI 兼容 VLM，相比全页 VLM 节省 99%+ Token。
+- **确定性规则与持久化 HITL**：严格隔离模型不确定性与算术/公差/AQL/ERP 对账判定；SQLite WAL + 乐观锁版本控制保证跨进程重启恢复与防脏审批，支持人工修正字段后自动重算。
+- **标准 MCP Server 与量化 Eval**：基于 MCP v2 SDK 封装 ERP/MES 查单与幂等回写工具；内置 10 份合成单据 Benchmark（Field Exact Match 100%、Anomaly Recall 100%、P95 16.2ms）。
+
+`Python` · `FastAPI` · `PyMuPDF` · `VLM Tiered Routing` · `MCP Server` · `React` · `TypeScript` · `SQLite` · `Evals`
+
+<br />
+
+#### 2. [crossborder-copilot](https://github.com/3578190277jqx/crossborder-copilot) — 跨境电商 AI Agent 智能运营平台
 
 面向跨境电商场景的 Modular Monolith AI 运营与工作流自动化平台，覆盖**商品智能上架与多语言合规**、**租户隔离 RAG 智能客服**与**确定性财务核算经营日报**三条完整业务闭环。
 
@@ -24,7 +36,7 @@
 
 <br />
 
-#### 2. [order-exception-agent](https://github.com/3578190277jqx/order-exception-agent) — 跨境订单异常审批工作台
+#### 3. [order-exception-agent](https://github.com/3578190277jqx/order-exception-agent) — 跨境订单异常审批工作台
 
 围绕“重复 Webhook 投递、并发乱序与跨进程持久化审批”设计的离线可复现状态机原型，严格隔离确定性业务判定与 LLM 建议。
 
@@ -35,7 +47,7 @@
 
 <br />
 
-#### 3. [enterprise-knowledge-agent](https://github.com/3578190277jqx/enterprise-knowledge-agent) — 企业知识与办事 Agent
+#### 4. [enterprise-knowledge-agent](https://github.com/3578190277jqx/enterprise-knowledge-agent) — 企业知识与办事 Agent
 
 面向企业内部制度问答与事务办理场景的 Python / FastAPI Agent 系统，覆盖制度检索、假期余额查询、请假草稿生成与人工确认全流程。
 
@@ -47,7 +59,7 @@
 
 <br />
 
-#### 4. [inferops](https://github.com/3578190277jqx/inferops) — AI 应用日志与 Runbook 本地排障助手
+#### 5. [inferops](https://github.com/3578190277jqx/inferops) — AI 应用日志与 Runbook 本地排障助手
 
 面向 AI 应用排障场景的本地分析工具，支持导入应用运行日志与运维 Runbook，按 `trace` 聚合检索故障证据并在回答中附带精确来源引用。
 
@@ -55,7 +67,7 @@
 
 <br />
 
-#### 5. [lab-reservation-repair-system](https://github.com/3578190277jqx/lab-reservation-repair-system) — 实验室设备预约与故障报修系统
+#### 6. [lab-reservation-repair-system](https://github.com/3578190277jqx/lab-reservation-repair-system) — 实验室设备预约与故障报修系统
 
 涵盖学生、实验室管理员与超级管理员三端角色的全栈业务平台，包含 Web 管理端、微信原生小程序与统一后端服务，围绕设备台账、预约排期、审核签到与故障工单提供闭环管理。
 
