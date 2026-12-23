@@ -17,8 +17,8 @@
 面向 **跨境电商供应链单据**（商业发票/装箱单）与 **制造业来料质检（IQC）** 双场景的 AI 应用工程系统，将非结构化 PDF/图像转化为带坐标溯源、确定性规则核验与 MCP 幂等回写的自动化审批流。
 
 - **三层解析与视觉坐标溯源**：`PyMuPDF` 版面解析 → `RapidOCR (ONNX)` 本地离线扫描件识别 → 按需路由 `Ollama / OpenAI 兼容 VLM`；提取归一化 BBox 并通过 React + SVG 实现字段/异常/多行明细与原图双向高亮联动，相比全页 VLM 节省 **99.5% Token**。
-- **LangGraph 编排与确定性 HITL**：基于 `LangGraph StateGraph` 串联接入/解析/MCP 查单/校验/决策 5 节点并记录 Span 耗时瀑布图；支持多行 SKU 算术与多测点公差矩阵核验、规则策略热配置与重跑（`revalidate`）、SQLite WAL 乐观锁审批及结构化 JSON/CSV 导出。
-- **标准 MCP Server、安全加固与量化 Eval**：基于 MCP v2 SDK 封装 ERP/MES 查单与幂等回写工具；支持模拟飞书/钉钉/Slack 告警与运营看板、可配置 CORS 与上传路径防护；内置 14 份单据 Benchmark（Field Exact Match **99.32%**、Anomaly Recall **100%**、FPR **0.0%**）与 **22 项自动化测试**。
+- **LangGraph 编排与确定性 HITL**：基于 `LangGraph StateGraph` 串联接入/解析/MCP 查单/校验/决策 5 节点并记录 Span 耗时瀑布图；支持多行 SKU 算术与多测点公差矩阵核验、规则策略热配置与重跑（`revalidate`）、ERP/MES 主数据台账动态维护、BYOK VLM 连通性探测、`N`/`P` 快捷异常定位，以及 SQLite WAL 乐观锁审批。
+- **标准 MCP Server、RAG 导出与量化 Eval**：基于 MCP v2 SDK 封装 ERP/MES 查单与幂等回写工具；支持结构化 JSON/CSV（UTF-8 BOM）与 **RAG-ready Markdown + `__provenance__` 坐标锚点**导出/一键复制、模拟飞书/钉钉/Slack 告警与运营看板、可配置 CORS 与上传路径防护；内置 14 份单据 Benchmark（Field Exact Match **99.32%**、Anomaly Recall **100%**、FPR **0.0%**）与 **25 项自动化测试**。
 
 `Python` · `FastAPI` · `LangGraph` · `PyMuPDF` · `RapidOCR` · `VLM Tiered Routing` · `MCP Server` · `React` · `TypeScript` · `SQLite` · `Evals`
 
