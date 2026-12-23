@@ -16,11 +16,11 @@
 
 面向 **跨境电商供应链单据**（商业发票/装箱单）与 **制造业来料质检（IQC）** 双场景的 AI 应用工程系统，将非结构化 PDF/图像转化为带坐标溯源、确定性规则核验与 MCP 幂等回写的自动化审批流。
 
-- **视觉坐标溯源与分层 VLM 路由**：基于 PyMuPDF 提取归一化 BBox 并通过 React + SVG 实现字段/异常与原图双向高亮联动；高置信度走确定性版面解析，低置信度/扫描件按需路由至 Ollama 或 OpenAI 兼容 VLM，相比全页 VLM 节省 99%+ Token。
-- **确定性规则与持久化 HITL**：严格隔离模型不确定性与算术/公差/AQL/ERP 对账判定；SQLite WAL + 乐观锁版本控制保证跨进程重启恢复与防脏审批，支持人工修正字段后自动重算。
-- **标准 MCP Server 与量化 Eval**：基于 MCP v2 SDK 封装 ERP/MES 查单与幂等回写工具；内置 10 份合成单据 Benchmark（Field Exact Match 100%、Anomaly Recall 100%、P95 16.2ms）。
+- **三层解析与视觉坐标溯源**：`PyMuPDF` 版面解析 → `RapidOCR (ONNX)` 本地离线扫描件识别 → 按需路由 `Ollama / OpenAI 兼容 VLM`；提取归一化 BBox 并通过 React + SVG 实现字段/异常/多行明细与原图双向高亮联动，相比全页 VLM 节省 **99.5% Token**。
+- **LangGraph 编排与确定性 HITL**：基于 `LangGraph StateGraph` 串联接入/解析/MCP 查单/校验/决策 5 节点并记录 Span 耗时瀑布图；支持多行 SKU 算术与多测点公差矩阵核验、规则策略热配置与重跑（`revalidate`）、SQLite WAL 乐观锁审批及结构化 JSON/CSV 导出。
+- **标准 MCP Server、安全加固与量化 Eval**：基于 MCP v2 SDK 封装 ERP/MES 查单与幂等回写工具；支持模拟飞书/钉钉/Slack 告警与运营看板、可配置 CORS 与上传路径防护；内置 14 份单据 Benchmark（Field Exact Match **99.32%**、Anomaly Recall **100%**、FPR **0.0%**）与 **22 项自动化测试**。
 
-`Python` · `FastAPI` · `PyMuPDF` · `VLM Tiered Routing` · `MCP Server` · `React` · `TypeScript` · `SQLite` · `Evals`
+`Python` · `FastAPI` · `LangGraph` · `PyMuPDF` · `RapidOCR` · `VLM Tiered Routing` · `MCP Server` · `React` · `TypeScript` · `SQLite` · `Evals`
 
 <br />
 
